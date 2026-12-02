@@ -1,4 +1,3 @@
-
 def find_biggest(numbers):
     if len(numbers) == 0:
         return None
@@ -62,7 +61,36 @@ def Fizz_Buzz():
         else:
             result.append(count)
     return result         
+def top_words(filename):
+    try:
+        with open(filename, encoding="utf-8") as f:
+            text = f.read()
+    except FileNotFoundError:
+            print (f"Ошибка: файл '{filename}' не найден. Проверьте имя и путь." )
+            return None
+    words = text.lower().split()
+    count_words = {}
+    for word in words:
+        clean_word = word.strip(",.")
+        if clean_word in count_words:
+            count_words[clean_word] += 1
+        else:
+            count_words[clean_word] = 1
+    return sorted(count_words.items(), key = lambda pair: pair[1], reverse=True)[:3]
+
+scores = {"Аня": 82, "Олег": 95, "Ира": 70, "Макс": 88}
+
+def get_score(pair):
+    return pair[1]
+
+def Sorted_scores(results):
+    sorted_results =  sorted(results.items(), key = get_score)
+    best_results = sorted(results.items(), key = get_score, reverse= True)[:2]
+    return(sorted_results , best_results)
+        
+        
 
 
 
-print(count_vowels("ooaoavavаеееее"))
+print(top_words("text.txt"))
+
