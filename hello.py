@@ -71,7 +71,7 @@ def top_words(filename):
     words = text.lower().split()
     count_words = {}
     for word in words:
-        clean_word = word.strip(",.")
+        clean_word = word.strip(",.!")
         if clean_word in count_words:
             count_words[clean_word] += 1
         else:
@@ -87,10 +87,43 @@ def Sorted_scores(results):
     sorted_results =  sorted(results.items(), key = get_score)
     best_results = sorted(results.items(), key = get_score, reverse= True)[:2]
     return(sorted_results , best_results)
-        
-        
+
+def average_number(numbers):
+    result = 0
+    if len(numbers)  == 0:
+        return None
+    else: pass
+    for i in numbers:
+        result += i
+    return result / len(numbers)
+
+def longest_word(text):
+    words = text.split()
+    top_word = ""
+    for i in words:
+        if (len(i) > len(top_word)):
+            top_word = i
+    return top_word
+
+def count_by_length(words):
+    result = {}
+    for i in words:
+        if len(i) in result:
+            result[len(i)] += 1
+        else: result[len(i)] = 1
+    return result
+
+def most_common_letter(text):
+    chars = {}
+    for i in text:
+        if i not in chars:
+            chars[i] = 1
+        else: chars[i] += 1
+    return sorted(chars, key = lambda pair: pair[1], reverse=True)[:1]
+
+def reverse_words(text):
+    reverse = text[::-1]
 
 
-
-print(top_words("text.txt"))
+print(reverse_words(["Max mine mama papa"]))
 
