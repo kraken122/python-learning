@@ -124,6 +124,35 @@ def most_common_letter(text):
 def reverse_words(text):
     reverse = text[::-1]
 
+class rectangle:
+    def __init__(self , width, height):
+        self.width = width
+        self.height = height
 
-print(reverse_words(["Max mine mama papa"]))
+    def area(self):
+        return self.height * self.width
+
+    def perimetr(self):
+        return 2*self.width + 2 * self.height
+
+class player:
+    def __init__(self, name, hp = 100):
+        self.name = name
+        self.hp = hp
+
+    def is_alive(self):
+        if self.hp <= 0:
+            return False
+        else: return True
+
+    def take_damage(self, amount):
+            self.hp = max(0 , self.hp -amount)
+
+    def heal(self, amount):
+            self.hp = min(100, self.hp + amount)
+
+
+player = player("John")
+player.take_damage(10)
+print (player.hp, player.is_alive())
 
