@@ -119,10 +119,12 @@ def most_common_letter(text):
         if i not in chars:
             chars[i] = 1
         else: chars[i] += 1
-    return sorted(chars, key = lambda pair: pair[1], reverse=True)[:1]
+    sorted_pairs =  sorted(chars.items(), key = lambda pair: pair[1], reverse=True)
+    return sorted_pairs[0][0]
 
 def reverse_words(text):
-    reverse = text[::-1]
+    reverse = text.split()[::-1]
+    return reverse
 
 class rectangle:
     def __init__(self , width, height):
@@ -135,24 +137,23 @@ class rectangle:
     def perimetr(self):
         return 2*self.width + 2 * self.height
 
-class player:
+class Player:
     def __init__(self, name, hp = 100):
         self.name = name
         self.hp = hp
 
     def is_alive(self):
-        if self.hp <= 0:
-            return False
-        else: return True
-
+        return (self.hp > 0)
+    
     def take_damage(self, amount):
             self.hp = max(0 , self.hp -amount)
 
     def heal(self, amount):
             self.hp = min(100, self.hp + amount)
 
-
-player = player("John")
-player.take_damage(10)
-print (player.hp, player.is_alive())
+ # print (reverse_words("One two three four"))
+print (most_common_letter("aafggsagabbbbbbbaga"))
+ # player = player("John")
+ # player.take_damage(10)
+ # print (player.hp, player.is_alive())
 
