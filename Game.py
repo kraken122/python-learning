@@ -1,44 +1,38 @@
 import random
 
-class Player:
-    def __init__(self, name, hp = 100, attack = 15):
-        self.name = name
-        self.hp = hp
-        self.attack = attack
+class Character:
+     def __init__(self, name, hp, attack):
+          self.name = name
+          self.hp = hp
+          self.attack = attack
 
-    def attack_target(self, target):
+     def attack_target(self, target):
           target.take_damage(self.attack)
-          print(f"Вы нанесли: {self.attack} урона")
+          print(f"{self.name} бьёт {target.name} и наносит {self.attack} урона!")
 
-    def is_alive(self):
-        return (self.hp > 0)
-    
-    def take_damage(self, amount):
-            self.hp = max(0 , self.hp -amount)
-            print(f"Вам нанесли: {amount} урона")
-            print(f"У вас осталось: {self.hp} хп")
+     def is_alive(self):
+          return (self.hp > 0)
 
-    def heal(self, amount = 0):
-            amount  = random.randint(15 , 30)
-            self.hp = min(100, self.hp + amount)
+     def take_damage(self, amount):
+          self.hp = max(0, self.hp - amount)
+          print(f"У {self.name} осталось {self.hp} HP")
+
+     
+class Player(Character):
+     def __init__(self, name, hp = 100, attack = 15):
+          super().__init__( name, hp , attack)
+     def heal(self, amount = None):
+          if amount is None:
+               amount = random.randint(30,40)
+          self.hp = min(100, self.hp + amount)
+          print(f"{self.name} лечится на {amount}. ХП: {self.hp}")
 
 
-class Monster:
-    def __init__(self, attack = 0 , name = "Vurdalak", hp =150 ,):
-        self.name = name
-        self.hp = hp
-        self.attack = random.randint(10 , 20)
 
-    def attack_target(self , target):
-         target.take_damage(self.attack)
-         print (f"Монстр нанес вам: {self.attack} урона")
+class Monster(Character):
+     def __init__(self, name = "Вурдалак", hp = 150, attack = None):
+          super().__init__(name, hp, attack if attack is not None else random.randint(10, 20))
 
-    def is_alive(self):
-         return (self.hp > 0)
-
-    def take_damage(self, ammount):
-         self.hp = max(0 , self.hp - ammount)
-         print(f"Текущее хп: {self.hp}")
 
 player = Player("John")
 monster = Monster()
@@ -59,7 +53,7 @@ while True:
      elif choice == "2": heal()
      elif choice == "3": break
      else:
-          print("Такого варика нет,вацок")
+          print("Такого варианта нет, попробуйте другой")
           continue
 
      if not monster.is_alive():
